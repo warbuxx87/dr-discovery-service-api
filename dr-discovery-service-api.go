@@ -57,6 +57,19 @@ type SuccessFailureApiResponse struct {
 	ErrorMessage string `json:"error_message" form:"error_message" query:"error_message"`
 }
 
+// @title Alkemi - Data Relay Discovery Service API
+// @version 1.0
+// @description This service provides and facilitates the service discovery
+
+// @contact.name Alkemi
+// @contact.url https://alkemi.network
+// @contact.email dev@alkemi.ai
+
+// @license.name Proprietary
+// @license.url
+
+// @host 127.0.0.1:7060
+// @BasePath /
 func CreateDrDiscoveryServiceApi(serviceUrl string, registerKey string, alias string) *DrDiscoveryServiceApi {
 
 	return &DrDiscoveryServiceApi{
@@ -66,6 +79,16 @@ func CreateDrDiscoveryServiceApi(serviceUrl string, registerKey string, alias st
 	}
 }
 
+// Register with the service registry godoc
+// @Summary Registers a services with the service registry
+// @Description Registers a services with the service registry
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param serviceRegisterForm body ServiceRegisterForm true "Service Register Form"
+// @Success 200 {object} ServiceRegistrationResponse ""
+// @Failure 200 {object} ServiceRegistrationResponse ""
+// @Router /v1/action/register_service [post]
 func (drDiscoveryServiceApi *DrDiscoveryServiceApi) RegisterService() (*ServiceRegistrationResponse, error) {
 
 	serviceRegisterForm := ServiceRegisterForm{
@@ -110,6 +133,16 @@ func (drDiscoveryServiceApi *DrDiscoveryServiceApi) RegisterService() (*ServiceR
 	return &serviceRegisterResponse, nil
 }
 
+// UnRegisters a service from the service registry godoc
+// @Summary Removes a service from the service registry
+// @Description Removes a service from the service registry
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param unRegisterServiceForm body ServiceUnRegisterForm true "Service UnRegister Form"
+// @Success 200 {object} ServiceRegistrationResponse ""
+// @Failure 200 {object} ServiceRegistrationResponse ""
+// @Router /v1/action/unregister_service [post]
 func (drDiscoveryServiceApi *DrDiscoveryServiceApi) UnRegisterService() (*SuccessFailureApiResponse, error) {
 
 	unServiceRegisterForm := ServiceUnRegisterForm{
@@ -149,6 +182,15 @@ func (drDiscoveryServiceApi *DrDiscoveryServiceApi) UnRegisterService() (*Succes
 	return &successFailureApiResponse, nil
 }
 
+// Retrieve list of current services godoc
+// @Summary Returns a list of all current services that are active
+// @Description Returns a list of all current services that are active
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Success 200 {object} AllServicesResponse ""
+// @Failure 200 {object} AllServicesResponse ""
+// @Router /v1/action/retrieve_services [get]
 func (drDiscoveryServiceApi *DrDiscoveryServiceApi) RetrieveAllServices() (*AllServicesResponse, error) {
 
 	retrieveServicesRequestResponse, retrieveAllServicesRequestResponseError := http.Get(drDiscoveryServiceApi.ServiceUrl + "/v1/action/retrieve_services")
@@ -176,6 +218,16 @@ func (drDiscoveryServiceApi *DrDiscoveryServiceApi) RetrieveAllServices() (*AllS
 	return &allServicesResponse, nil
 }
 
+// Registered Service Checkin godoc
+// @Summary Performs a checkin action for a specified service
+// @Description Performs a checkin action for a specified service
+// @Accept  json
+// @Produce  json
+// @Tags Public
+// @Param serviceCheckInForm body ServiceCheckInForm true "Service CheckIn Form"
+// @Success 200 {object} SuccessFailureApiResponse ""
+// @Failure 200 {object} SuccessFailureApiResponse ""
+// @Router /v1/action/service_check_in [post]
 func (drDiscoveryServiceApi *DrDiscoveryServiceApi) CheckIn() (*SuccessFailureApiResponse, error) {
 
 	serviceCheckInForm := ServiceCheckInForm{

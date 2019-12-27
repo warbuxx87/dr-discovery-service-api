@@ -1,0 +1,141 @@
+basePath: /
+definitions:
+  dr_discovery_service_api.AllServicesResponse:
+    properties:
+      error_message:
+        type: string
+      services:
+        items:
+          $ref: '#/definitions/dr_discovery_service_api.ServiceModel'
+        type: array
+      success:
+        type: boolean
+    type: object
+  dr_discovery_service_api.ServiceModel:
+    properties:
+      access_token:
+        type: string
+      active:
+        type: boolean
+      alias:
+        type: string
+      last_check_in:
+        type: string
+      uuid:
+        type: string
+    type: object
+  dr_discovery_service_api.ServiceRegistrationResponse:
+    properties:
+      error_message:
+        type: string
+      service_access_token:
+        type: string
+      service_uuid:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dr_discovery_service_api.SuccessFailureApiResponse:
+    properties:
+      error_message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: 127.0.0.1:7060
+info:
+  contact:
+    email: dev@alkemi.ai
+    name: Alkemi
+    url: https://alkemi.network
+  description: This service provides and facilitates the service discovery
+  license:
+    name: Proprietary
+  title: Alkemi - Data Relay Discovery Service API
+  version: "1.0"
+paths:
+  /v1/action/register_service:
+    post:
+      consumes:
+      - application/json
+      description: Registers a services with the service registry
+      parameters:
+      - description: Service Register Form
+        in: body
+        name: serviceRegisterForm
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceRegisterForm'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dr_discovery_service_api.ServiceRegistrationResponse'
+      summary: Registers a services with the service registry
+      tags:
+      - Public
+  /v1/action/retrieve_services:
+    get:
+      consumes:
+      - application/json
+      description: Returns a list of all current services that are active
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dr_discovery_service_api.AllServicesResponse'
+      summary: Returns a list of all current services that are active
+      tags:
+      - Public
+  /v1/action/service_check_in:
+    post:
+      consumes:
+      - application/json
+      description: Performs a checkin action for a specified service
+      parameters:
+      - description: Service CheckIn Form
+        in: body
+        name: serviceCheckInForm
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceCheckInForm'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dr_discovery_service_api.SuccessFailureApiResponse'
+      summary: Performs a checkin action for a specified service
+      tags:
+      - Public
+  /v1/action/unregister_service:
+    post:
+      consumes:
+      - application/json
+      description: Removes a service from the service registry
+      parameters:
+      - description: Service UnRegister Form
+        in: body
+        name: unRegisterServiceForm
+        required: true
+        schema:
+          $ref: '#/definitions/ServiceUnRegisterForm'
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dr_discovery_service_api.ServiceRegistrationResponse'
+      summary: Removes a service from the service registry
+      tags:
+      - Public
+swagger: "2.0"
