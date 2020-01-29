@@ -57,18 +57,18 @@ type SuccessFailureApiResponse struct {
 	ErrorMessage string `json:"error_message" form:"error_message" query:"error_message"`
 }
 
-// @title Alkemi - Data Relay Discovery Service API
-// @version 1.0
+// @title Alkemi - Discovery Service API
+// @version 1.0.0
 // @description This service provides and facilitates the service discovery
 
 // @contact.name Alkemi
 // @contact.url https://alkemi.network
 // @contact.email dev@alkemi.ai
 
-// @license.name Proprietary
+// @license.name MIT
 // @license.url
 
-// @host 127.0.0.1:7060
+// @host 127.0.0.1:7020
 // @BasePath /
 func CreateDrDiscoveryServiceApi(serviceUrl string, registerKey string, alias string) *DrDiscoveryServiceApi {
 
